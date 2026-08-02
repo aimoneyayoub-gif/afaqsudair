@@ -1,0 +1,59 @@
+
+// Colors
+$main-color: var(--color-primary);
+$infinte-color: var(--infinte-color);
+$main-text-color: var(--main-text-color);
+
+:root {
+  --infinte-color: #c9c9c9;
+  --main-text-color: #231f1e;
+  --main-text-color-dark: #2b2d34;
+
+  /* current */
+  --color-primary: #5cd5c4;
+  --color-primary: #414042;
+  --color-primary-d: #272628;
+  --color-primary-l: #676668;
+  --color-primary-reverse: #ff6767;
+  --color-text: #7c8082;
+  --bg-gray: #c6c7ce1a;
+  --color-grey: #f5f7f9;
+  --color-light-grey: #eeeeee;
+  /* font-size */
+  --font-sm: 0.8685714286rem;
+  /* font-family: ; */
+  --font-main: "DINNextLTArabic";
+
+  /* plugins */
+  --mm-ocd-width: calc(100% - 51px);
+
+  /* ============================================================
+   * Afaq Sudair brand tokens
+   * --color-primary / --color-primary-dark / --color-primary-light
+   * are set dynamically by Salla in layouts/master.twig from
+   * theme.color.primary (merchant-configurable in Partners Portal
+   * theme customizer). The tokens below are the theme's own fixed
+   * secondary palette (accent, navy, ink, shadows) that complete
+   * the approved brand identity.
+   * ============================================================ */
+  --brand-accent: #f59e0b;
+  --brand-accent-600: #d98807;
+  --brand-accent-100: #fef3e0;
+  --brand-navy-950: #0b1a4d;
+  --brand-navy-900: #10214f;
+  --brand-navy-800: #16296b;
+  --brand-bg: #ffffff;
+  --brand-bg-soft: #f5f7fb;
+  --brand-ink: #0f172a;
+  --brand-ink-soft: #55607a;
+  --brand-line: #e6e9f2;
+  --brand-success: #16a34a;
+  --brand-success-100: #e8f7ee;
+  --brand-danger: #dc2626;
+
+  --font-display: "Tajawal", var(--font-main), sans-serif;
+  --font-body: "IBM Plex Sans Arabic", var(--font-main), sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.1);
+  --shadow-lift: 0 12px 32px -12px rgba(30, 58, 138, 0.28);
+}

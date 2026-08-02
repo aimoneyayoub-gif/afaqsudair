@@ -1,0 +1,865 @@
+/* ==========================================================================
+ * Afaq Sudair — brand stylesheet
+ * Reskins the Salla Raed base to match the approved Next.js/Tailwind design:
+ * deep blue primary (#1E3A8A, merchant-configurable via theme.color.primary),
+ * fixed accent orange (--brand-accent), Tajawal display font, rounded-2xl
+ * cards, soft shadows. Loaded last in app.scss so it can safely override
+ * Raed's own component styles without touching their markup/behaviour.
+ * ========================================================================== */
+
+body {
+  font-family: var(--font-body), var(--font-main), sans-serif;
+  background: var(--brand-bg-soft);
+  color: var(--brand-ink);
+}
+
+h1, h2, h3, h4, h5, h6,
+.as-hero__title, .as-section-title, .navbar-brand h1, .navbar-brand h2 {
+  font-family: var(--font-display), var(--font-main), sans-serif;
+}
+
+/* -------------------------------------------------------------------------
+ * Shared section / typography helpers
+ * ---------------------------------------------------------------------- */
+/* Eyebrow labels on light sections (categories, branches): orange text at
+   2.15:1 on white fails WCAG AA, and no typographic change (size/weight/
+   spacing) can fix that — contrast is a pure function of the two colors,
+   and even the relaxed "large text" threshold (3:1) isn't met. Rather than
+   introduce a new color token, this reuses the exact pattern
+   .as-hero__eyebrow already uses successfully (accent text on a dark
+   pill, 7.7-8.3:1) — extending an existing brand treatment into the
+   light sections instead of inventing a new one. The orange itself is
+   unchanged. */
+.as-eyebrow {
+  @apply inline-flex text-xs font-semibold rounded-full;
+  color: var(--brand-accent);
+  background: var(--brand-ink);
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.as-section-title {
+  @apply text-2xl font-extrabold;
+  color: var(--brand-ink);
+}
+
+.as-section-head {
+  @apply flex items-end justify-between gap-4 mb-6;
+
+  &--center {
+    @apply flex-col items-center text-center mb-8;
+  }
+}
+
+.as-view-all {
+  @apply text-sm font-semibold whitespace-nowrap;
+  color: var(--color-primary);
+
+  &:hover { text-decoration: underline; }
+}
+
+/* Extra button variants (kept alongside Raed's existing .btn system) */
+.btn--accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-all duration-200;
+  background: var(--brand-accent);
+  color: var(--brand-ink);
+  box-shadow: 0 10px 24px -10px rgba(245, 158, 11, .55);
+
+  &:hover { background: var(--brand-accent-600); color: var(--brand-ink); }
+}
+
+.btn--outline-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold border transition-all duration-200 bg-transparent;
+  border-color: rgba(255, 255, 255, .25);
+  color: #fff;
+
+  &:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+}
+
+.btn--lg { @apply h-12 px-7 text-base; }
+
+/* -------------------------------------------------------------------------
+ * Hero
+ * ---------------------------------------------------------------------- */
+.as-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-navy-950);
+  padding: 56px 0;
+
+  @screen md { padding: 80px 0; }
+}
+
+.as-hero__glow {
+  position: absolute;
+  top: -128px;
+  right: 50%;
+  transform: translateX(50%);
+  width: 384px;
+  height: 384px;
+  border-radius: 999px;
+  opacity: .3;
+  filter: blur(64px);
+  background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.as-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  grid-template-columns: 1fr;
+
+  @screen lg { grid-template-columns: repeat(2, 1fr); }
+}
+
+.as-hero__copy { text-align: center; @screen lg { text-align: start; } }
+
+.as-hero__eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full text-xs font-semibold;
+  background: rgba(255, 255, 255, .1);
+  color: var(--brand-accent);
+  padding: 6px 16px;
+}
+
+.as-hero__title {
+  @apply font-black leading-tight;
+  color: #fff;
+  font-size: 2.25rem;
+  margin-top: 20px;
+
+  @screen sm { font-size: 3rem; }
+
+  span { color: var(--brand-accent); }
+}
+
+.as-hero__subtitle {
+  @apply max-w-md mx-auto leading-relaxed;
+  color: rgba(255, 255, 255, .7);
+  margin-top: 16px;
+
+  @screen lg { margin-inline: 0; }
+}
+
+.as-hero__actions {
+  @apply flex flex-wrap items-center justify-center gap-3;
+  margin-top: 28px;
+
+  @screen lg { justify-content: flex-start; }
+}
+
+.as-hero__specs {
+  @apply grid grid-cols-3 gap-3 max-w-md mx-auto;
+  margin-top: 40px;
+
+  @screen lg { margin-inline: 0; }
+}
+
+.as-hero__spec {
+  @apply rounded-2xl text-center;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .05);
+  padding: 16px 12px;
+
+  i { color: var(--brand-accent); font-size: 22px; margin-bottom: 8px; display: inline-block; }
+}
+
+.as-hero__spec-title { @apply text-xs font-bold; color: #fff; }
+.as-hero__spec-sub { @apply text-xs; color: rgba(255, 255, 255, .5); margin-top: 2px; }
+
+.as-hero__gallery {
+  @apply grid grid-cols-2 gap-4 max-w-md mx-auto w-full;
+}
+
+.as-hero__img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: var(--shadow-lift);
+  aspect-ratio: 1 / 1;
+
+  &--wide { grid-column: span 2 / span 2; aspect-ratio: 16 / 10; }
+
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+
+/* -------------------------------------------------------------------------
+ * Categories grid
+ * ---------------------------------------------------------------------- */
+.as-categories { padding: 48px 0; }
+
+.as-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+
+  @screen sm { grid-template-columns: repeat(4, 1fr); }
+  @screen md { grid-template-columns: repeat(7, 1fr); }
+}
+
+.as-categories__card {
+  @apply flex flex-col items-center gap-2 text-center rounded-2xl transition-all duration-200;
+  border: 1px solid var(--brand-line);
+  background: var(--brand-bg);
+  padding: 16px;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+.as-categories__icon {
+  @apply flex items-center justify-center rounded-xl;
+  width: 48px;
+  height: 48px;
+  background: color-mix(in srgb, var(--color-primary) 12%, white);
+  color: var(--color-primary);
+
+  img { width: 28px; height: 28px; object-fit: contain; border-radius: 8px; }
+}
+
+.as-categories__card:hover .as-categories__icon {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.as-categories__name { @apply text-xs font-bold; color: var(--brand-ink); }
+
+/* -------------------------------------------------------------------------
+ * Promo bar
+ * ---------------------------------------------------------------------- */
+.as-promo-bar { margin-top: -24px; position: relative; z-index: 2; }
+
+.as-promo-bar__inner {
+  @apply grid gap-3 rounded-2xl;
+  color: var(--brand-ink);
+  background: var(--brand-accent);
+  box-shadow: var(--shadow-lift);
+  padding: 16px;
+  grid-template-columns: 1fr;
+
+  @screen sm { grid-template-columns: repeat(2, 1fr); padding: 20px; }
+}
+
+.as-promo-bar__text {
+  @apply flex items-center gap-3 text-sm font-semibold;
+  @screen sm { font-size: 1rem; }
+
+  i { font-size: 22px; }
+}
+
+.as-promo-bar__actions {
+  @apply flex items-center justify-between gap-3;
+  @screen sm { justify-content: flex-end; }
+}
+
+.as-promo-bar__sub {
+  @apply hidden items-center gap-2 text-sm font-medium;
+  @screen sm { display: flex; }
+}
+
+.as-promo-bar__btn {
+  @apply rounded-lg text-sm font-bold;
+  background: #fff;
+  color: var(--brand-ink);
+  padding: 8px 16px;
+
+  &:hover { background: rgba(255, 255, 255, .9); }
+}
+
+/* -------------------------------------------------------------------------
+ * Branches
+ * ---------------------------------------------------------------------- */
+.as-branches { background: var(--brand-bg-soft); padding: 48px 0; }
+
+.as-branches__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @screen md { grid-template-columns: repeat(3, 1fr); }
+}
+
+.as-branches__card {
+  @apply rounded-2xl;
+  background: var(--brand-bg);
+  border: 1px solid var(--brand-line);
+  box-shadow: var(--shadow-soft);
+  padding: 20px;
+}
+
+.as-branches__icon {
+  @apply flex items-center justify-center rounded-xl;
+  width: 44px;
+  height: 44px;
+  background: color-mix(in srgb, var(--color-primary) 12%, white);
+  color: var(--color-primary);
+}
+
+.as-branches__name { @apply text-sm font-bold; margin-top: 12px; color: var(--brand-ink); }
+.as-branches__address { @apply text-xs; margin-top: 4px; color: var(--brand-ink-soft); }
+.as-branches__phone {
+  @apply flex items-center gap-1.5 text-xs font-medium;
+  margin-top: 8px;
+  color: var(--color-primary);
+}
+
+/* -------------------------------------------------------------------------
+ * Store features ("Why choose us" — reskins Raed's default component)
+ * ---------------------------------------------------------------------- */
+.s-block--features {
+  background: var(--brand-bg);
+  padding: 48px 0;
+  border-radius: 0;
+}
+
+.s-block--features__item {
+  @apply text-center rounded-2xl transition-colors duration-200;
+  border: 1px solid var(--brand-line);
+  padding: 20px;
+
+  &:hover { border-color: var(--color-primary); }
+
+  .feature-icon {
+    @apply flex items-center justify-center rounded-xl mx-auto;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    background: color-mix(in srgb, var(--color-primary) 12%, white);
+    color: var(--color-primary);
+
+    i { font-size: 22px; }
+  }
+
+  h2 { @apply text-sm font-bold; color: var(--brand-ink); font-family: var(--font-display); }
+  p { @apply text-xs leading-relaxed; margin-top: 4px; color: var(--brand-ink-soft); }
+}
+
+/* -------------------------------------------------------------------------
+ * Testimonials / reviews
+ * ---------------------------------------------------------------------- */
+.s-block--custom-testimonials {
+  padding: 48px 0;
+
+  .s-reviews-header { @apply text-2xl font-extrabold text-center; font-family: var(--font-display); color: var(--brand-ink); }
+  .s-reviews-testimonial {
+    border-radius: 20px;
+    border: 1px solid var(--brand-line);
+    box-shadow: var(--shadow-soft);
+    background: var(--brand-bg);
+  }
+  .s-reviews-testimonial__icon { color: color-mix(in srgb, var(--color-primary) 12%, white); }
+}
+
+/* -------------------------------------------------------------------------
+ * Product cards (targets Salla's <salla-product-card> generated markup)
+ * ---------------------------------------------------------------------- */
+salla-product-card.s-product-card-entry {
+  border-radius: 20px;
+  border: 1px solid var(--brand-line);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow .3s ease, transform .3s ease;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .s-product-card-content-title { font-family: var(--font-display); font-weight: 700; }
+  .s-product-card-price, .s-product-card-sale-price h4 { color: var(--color-primary); font-family: var(--font-display); }
+  .s-product-card-out-badge { background: var(--brand-danger); }
+  .s-product-card-wishlist-btn.s-product-card-wishlist-added { color: var(--brand-danger); }
+}
+
+/* -------------------------------------------------------------------------
+ * Header / footer brand touches
+ * ---------------------------------------------------------------------- */
+.store-header {
+  .main-nav-container { border-bottom: 1px solid var(--brand-line); }
+  .navbar-brand img { border-radius: 10px; }
+}
+
+.store-footer {
+  background: var(--brand-navy-950);
+  color: rgba(255, 255, 255, .7);
+
+  h3 { font-family: var(--font-display); color: #fff; }
+  a { color: rgba(255, 255, 255, .6); }
+  a:hover { color: #fff; }
+}
+
+/* -------------------------------------------------------------------------
+ * WhatsApp floating button
+ * ---------------------------------------------------------------------- */
+.as-whatsapp-button {
+  position: fixed;
+  z-index: 40;
+  bottom: 84px;
+  inset-inline-start: 16px;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25d366;
+  color: #fff;
+  box-shadow: var(--shadow-lift);
+  transition: transform .2s ease;
+
+  &:hover { transform: scale(1.06); color: #fff; }
+
+  @screen lg { bottom: 24px; }
+}
+
+/* -------------------------------------------------------------------------
+ * Mobile bottom navigation
+ * ---------------------------------------------------------------------- */
+.as-mobile-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-auto-flow: column;
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--brand-line);
+
+  @screen lg { display: none; }
+}
+
+.as-mobile-nav__item {
+  @apply relative flex flex-col items-center gap-1;
+  padding: 10px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-ink-soft);
+
+  i { font-size: 20px; }
+
+  &.is-active { color: var(--color-primary); }
+}
+
+.as-mobile-nav__badge {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: calc(50% - 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--brand-accent);
+  color: var(--brand-ink);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+body.has-mobile-nav {
+  padding-bottom: 64px;
+  @screen lg { padding-bottom: 0; }
+}
+
+/* -------------------------------------------------------------------------
+ * Contact page
+ * ---------------------------------------------------------------------- */
+.as-contact-hero {
+  background: var(--brand-navy-950);
+  color: #fff;
+  text-align: center;
+  padding: 56px 16px;
+
+  h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; }
+  p { color: rgba(255, 255, 255, .7); max-width: 640px; margin: 12px auto 0; }
+}
+
+.as-contact-grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+  padding: 40px 0;
+
+  @screen lg { grid-template-columns: 1fr 380px; }
+}
+
+.as-contact-card {
+  background: var(--brand-bg);
+  border: 1px solid var(--brand-line);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.as-contact-info-row {
+  @apply flex items-center gap-2 text-sm;
+  color: var(--brand-ink-soft);
+  padding: 8px 0;
+
+  i { color: var(--color-primary); }
+}
+
+.as-contact-whatsapp-cta {
+  @apply flex items-center justify-center gap-2 rounded-xl text-sm font-bold;
+  background: #25d366;
+  color: #fff;
+  padding: 12px;
+  margin-top: 16px;
+
+  &:hover { opacity: .9; color: #fff; }
+}
+
+/* -------------------------------------------------------------------------
+ * Product detail page
+ * CSS-only — targets stock Raed markup/classes in pages/product/single.twig,
+ * no Twig changes. Scoped under .container--product-details so nothing here
+ * can leak into other pages.
+ * ---------------------------------------------------------------------- */
+.container--product-details {
+
+  /* --- Gallery --- */
+  .details-slider {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--brand-line);
+    box-shadow: var(--shadow-soft);
+  }
+
+  [data-testid="store-product-thumbnails"] {
+    margin-top: 12px;
+
+    .slide--one-fourth img {
+      border-radius: 12px;
+      border: 2px solid transparent;
+      transition: border-color .2s ease;
+    }
+
+    .swiper-slide-thumb-active img {
+      border-color: var(--color-primary);
+    }
+  }
+
+  .btn--wishlist {
+    background: #fff !important;
+    box-shadow: var(--shadow-soft);
+    border-color: transparent !important;
+
+    &:hover { color: var(--brand-danger); }
+  }
+
+  .promotion-title {
+    background: var(--brand-accent);
+    color: var(--brand-ink) !important;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  /* --- Title / quick-glance price (above description) --- */
+  [data-testid="store-product-title"] {
+    font-family: var(--font-display);
+    color: var(--brand-ink);
+  }
+
+  .product-entry__sub-title {
+    color: var(--brand-ink-soft);
+  }
+
+  /* De-emphasize the quick-glance price near the title — the price that
+     matters visually is the one next to the Add to Cart button below. */
+  [data-testid="store-product-price"] {
+    p, span { font-size: 1.05rem; }
+    p { color: var(--brand-ink); }
+  }
+
+  /* --- Description --- */
+  .product__description {
+    padding: 4px 0;
+    line-height: 1.9;
+    color: var(--brand-ink-soft);
+
+    #btn-show-more {
+      color: var(--color-primary);
+      font-weight: 700;
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  /* --- Tags as pill chips instead of an underlined list --- */
+  a[href][class*="hover:text-primary"] {
+    border: 1px solid var(--brand-line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none !important;
+    margin-bottom: 8px;
+
+    &:hover {
+      border-color: var(--color-primary);
+      background: color-mix(in srgb, var(--color-primary) 6%, white);
+    }
+  }
+
+  /* --- Sold/remaining + SKU info strips --- */
+  .bg-white.py-2\.5.rounded-md,
+  .bg-white.rounded-md.px-4.py-2 {
+    border: 1px solid var(--brand-line);
+    box-shadow: none;
+  }
+
+  /* --- Unified "buy box": options + price-at-purchase + quantity/CTA
+     render as separate stock sections; give them matching borders so
+     they read as one continuous panel instead of three stacked boxes. --- */
+  .product-form {
+    > section {
+      border: 1px solid var(--brand-line);
+      border-top: none;
+      box-shadow: none;
+
+      &:first-child { border-top: 1px solid var(--brand-line); border-radius: 16px 16px 0 0; }
+      &:last-child { border-radius: 0 0 16px 16px; box-shadow: var(--shadow-soft); }
+    }
+
+    .price-wrapper .total-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-primary);
+    }
+
+    salla-add-product-button {
+      border-radius: 12px;
+    }
+  }
+
+  /* --- Installment / availability cards --- */
+  salla-installment,
+  section.bg-white.p-5.rounded-md {
+    border: 1px solid var(--brand-line);
+    box-shadow: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Product listing / category page
+ * CSS-only — targets stock Raed markup/classes in pages/product/index.twig.
+ * <salla-filters> internals are a closed web component; per Salla's own
+ * documentation only :host-level styling is supported, so only the outer
+ * panel is styled here — no invented internal selectors.
+ * ---------------------------------------------------------------------- */
+.container--products-list {
+
+  #page-main-title {
+    font-family: var(--font-display);
+    color: var(--brand-ink);
+  }
+
+  #product-filter {
+    border: 1px solid var(--brand-line);
+    border-radius: 12px;
+    background: var(--brand-bg);
+
+    &:focus {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+  }
+
+  .filters-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--brand-line);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    background: var(--brand-bg);
+    transition: border-color .2s ease;
+
+    i { margin: 0; }
+
+    &:hover { border-color: var(--color-primary); }
+  }
+
+  salla-filters {
+    border: 1px solid var(--brand-line);
+    border-radius: 16px;
+    background: var(--brand-bg);
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .close-filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--brand-bg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .main-content {
+    padding-top: 4px;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Footer
+ * CSS-only — targets stock Raed markup/classes in
+ * components/footer/footer.twig, layered on top of the existing
+ * 04-components/footer.scss (padding, dashed divider, base h3 sizing,
+ * circular social icons already come from there).
+ * ---------------------------------------------------------------------- */
+.store-footer {
+
+  /* Stock markup uses the class "grid-col-1", which is not a real Tailwind
+     utility (the valid one is "grid-cols-1") and currently does nothing.
+     Mobile still happens to stack correctly today only because CSS Grid
+     falls back to one column per row when no template is declared — this
+     makes that behaviour explicit instead of accidental. */
+  .container.grid {
+    grid-template-columns: 1fr;
+    @screen lg { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  /* Brand name (first column) should read as the footer's masthead,
+     distinct from the section-label headings ("Quick Links", etc.) that
+     currently share the exact same h3 style. */
+  .container.grid > div:first-child > a h3 {
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+  }
+
+  .social-link {
+    border-color: rgba(255, 255, 255, .15);
+
+    &:hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+      opacity: 1;
+    }
+  }
+
+  /* Trust badges / VAT row: separate it from the description above it,
+     and allow wrapping so it stays usable at narrow widths (360-390px).
+     Targeted via an attribute selector rather than the literal ".flex"
+     class — Tailwind's @apply resolver treats any raw ".flex" selector
+     in custom CSS as ambiguous with its own "flex" utility (circular
+     dependency error), even when it's not used inside an @apply. This
+     selector matches the exact same element (class="flex gap-4" in
+     footer.twig) with identical specificity — no visual change. */
+  .container.grid > div:first-child > div[class*="flex"][class*="gap-4"] {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding-top: 16px;
+    margin-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+  }
+
+  /* Subtle divider between the four footer columns on desktop only. */
+  @screen lg {
+    .container.grid > *:not(:first-child) {
+      border-inline-start: 1px solid rgba(255, 255, 255, .08);
+      padding-inline-start: 24px;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Header & navigation
+ * CSS-only — targets stock Raed markup/classes in components/header/header.twig
+ * and the theme-authored src/assets/js/partials/main-menu.js (root-level nav,
+ * .sub-menu, .mobile-menu are our own generated markup, not a closed web
+ * component, so these class names are verified from source).
+ * Search classes (.s-search-*) are the officially documented customization
+ * hooks for <salla-search>.
+ * ---------------------------------------------------------------------- */
+
+/* Search */
+.s-search-input {
+  border: 1px solid var(--brand-line) !important;
+  background: var(--brand-bg) !important;
+
+  &:focus {
+    border-color: var(--color-primary) !important;
+  }
+}
+
+.s-search-results {
+  border-radius: 16px;
+  border: 1px solid var(--brand-line);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+/* Sticky header: reuse the brand shadow token instead of the generic one */
+.main-nav-container.fixed-pinned .inner {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Desktop dropdown menus */
+.main-menu {
+  > li.root-level > a {
+    font-family: var(--font-display);
+  }
+
+  .sub-menu {
+    box-shadow: var(--shadow-soft);
+    border-color: var(--brand-line);
+  }
+}
+
+/* Cart / user-menu icon buttons */
+.header-btn__icon {
+  transition: border-color .2s ease, color .2s ease;
+}
+
+salla-cart-summary:hover .header-btn__icon,
+salla-user-menu:hover .header-btn__icon {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* -------------------------------------------------------------------------
+ * Accessibility — theme-wide
+ * ---------------------------------------------------------------------- */
+
+/* Stock Raed's 02-generic/reset.scss sets `a:focus { outline: none; }`,
+   which removes the keyboard focus indicator from every link in the theme
+   with no replacement (fails WCAG 2.4.7). :focus-visible restores a clear
+   indicator for keyboard users without showing it on mouse clicks, and —
+   loaded last — takes precedence over that reset rule theme-wide, covering
+   both our own components and stock Raed's own links/buttons. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+salla-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Respect the user's reduced-motion preference: neutralize the
+   hover-lift / transform transitions introduced across this theme. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .as-categories__card:hover,
+  .as-branches__card:hover,
+  salla-product-card.s-product-card-entry:hover,
+  .as-whatsapp-button:hover {
+    transform: none;
+  }
+}
+
