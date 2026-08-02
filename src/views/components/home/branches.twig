@@ -1,0 +1,33 @@
+{#
+| Variable                  | Type    | Description |
+|----------------------------|---------|-------------|
+| component.eyebrow          | ?string |             |
+| component.title            | ?string |             |
+| theme.settings.branches[]  | array   | {name, address, phone} — set once in Theme Settings, reused here and on the Contact page |
+| position                   | int     |             |
+#}
+{% set branches = theme.settings.get('branches', []) %}
+{% if branches|length %}
+<section data-testid="store-home-branches" class="as-branches">
+    <div class="container">
+        <div class="as-section-head as-section-head--center">
+            {% if component.eyebrow %}<p class="as-eyebrow">{{ component.eyebrow }}</p>{% endif %}
+            {% if component.title %}<h2 class="as-section-title">{{ component.title }}</h2>{% endif %}
+        </div>
+        <div class="as-branches__grid">
+            {% for branch in branches %}
+                <div class="as-branches__card">
+                    <span class="as-branches__icon"><i class="sicon-location" aria-hidden="true"></i></span>
+                    {% if branch.name %}<h3 class="as-branches__name">{{ branch.name }}</h3>{% endif %}
+                    {% if branch.address %}<p class="as-branches__address">{{ branch.address }}</p>{% endif %}
+                    {% if branch.phone %}
+                        <a href="tel:{{ branch.phone }}" class="as-branches__phone">
+                            <i class="sicon-phone" aria-hidden="true"></i> {{ branch.phone }}
+                        </a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

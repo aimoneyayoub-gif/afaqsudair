@@ -1,0 +1,28 @@
+{#
+| Variable            | Type    | Description |
+|----------------------|---------|-------------|
+| component.text       | string  |             |
+| component.sub_text   | ?string |             |
+| component.cta_text   | ?string |             |
+| component.cta_link   | ?string |             |
+| position             | int     |             |
+#}
+<section data-testid="store-home-promo-bar" class="as-promo-bar container">
+    <div class="as-promo-bar__inner">
+        <div class="as-promo-bar__text">
+            <i class="sicon-discount-bold" aria-hidden="true"></i>
+            <p>{{ component.text }}</p>
+        </div>
+        <div class="as-promo-bar__actions">
+            {% if component.sub_text %}
+                <span class="as-promo-bar__sub">
+                    <i class="sicon-delivery-truck" aria-hidden="true"></i>
+                    {{ component.sub_text }}
+                </span>
+            {% endif %}
+            {% if component.cta_text %}
+                <a href="{{ component.cta_link|default(store.url) }}" class="as-promo-bar__btn">{{ component.cta_text }}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>

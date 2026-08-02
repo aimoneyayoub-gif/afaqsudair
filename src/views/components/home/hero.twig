@@ -1,0 +1,81 @@
+{#
+| Variable                | Type     | Description                                             |
+|--------------------------|----------|-----------------------------------------------------------|
+| component.eyebrow        | ?string  |                                                            |
+| component.title          | string   |                                                            |
+| component.title_highlight| ?string  | word rendered in accent color inside the title            |
+| component.subtitle       | ?string  |                                                            |
+| component.cta_text       | ?string  |                                                            |
+| component.cta_link       | ?string  |                                                            |
+| component.cta2_text      | ?string  |                                                            |
+| component.cta2_link      | ?string  |                                                            |
+| component.image_main     | ?string  |                                                            |
+| component.image_2        | ?string  |                                                            |
+| component.image_3        | ?string  |                                                            |
+| component.specs[]        | array    | {icon, title, subtitle}                                   |
+| position                 | int      | Sorting number start from zero                             |
+#}
+<section data-testid="store-home-hero" class="as-hero">
+    <div class="as-hero__glow" aria-hidden="true"></div>
+    <div class="container as-hero__grid">
+        <div class="as-hero__copy">
+            {% if component.eyebrow %}
+                <span class="as-hero__eyebrow">{{ component.eyebrow }}</span>
+            {% endif %}
+            <h1 class="as-hero__title">
+                {% if component.title_highlight and component.title_highlight in component.title %}
+                    {{ component.title|replace({(component.title_highlight): '<span>' ~ component.title_highlight ~ '</span>'})|raw }}
+                {% else %}
+                    {{ component.title }}
+                {% endif %}
+            </h1>
+            {% if component.subtitle %}
+                <p class="as-hero__subtitle">{{ component.subtitle }}</p>
+            {% endif %}
+            <div class="as-hero__actions">
+                {% if component.cta_text %}
+                    <a href="{{ component.cta_link|default(store.url) }}" class="btn btn--accent btn--lg">
+                        {{ component.cta_text }}
+                        <i class="sicon-arrow-left rtl:inline-block ltr:hidden" aria-hidden="true"></i>
+                        <i class="sicon-arrow-right ltr:inline-block rtl:hidden" aria-hidden="true"></i>
+                    </a>
+                {% endif %}
+                {% if component.cta2_text %}
+                    <a href="{{ component.cta2_link|default('#') }}" class="btn btn--outline-light btn--lg">{{ component.cta2_text }}</a>
+                {% endif %}
+            </div>
+
+            {% if component.specs|length %}
+                <div class="as-hero__specs">
+                    {% for spec in component.specs %}
+                        <div class="as-hero__spec">
+                            <i class="{{ spec.icon|default('sicon-shield-tick') }}" aria-hidden="true"></i>
+                            <p class="as-hero__spec-title">{{ spec.title }}</p>
+                            <p class="as-hero__spec-sub">{{ spec.subtitle }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if component.image_main or component.image_2 or component.image_3 %}
+            <div class="as-hero__gallery">
+                {% if component.image_main %}
+                    <div class="as-hero__img as-hero__img--wide">
+                        <img src="{{ component.image_main }}" alt="{{ component.title }}" width="640" height="400" loading="eager" fetchpriority="high">
+                    </div>
+                {% endif %}
+                {% if component.image_2 %}
+                    <div class="as-hero__img">
+                        <img src="{{ component.image_2 }}" alt="" width="300" height="300" loading="lazy">
+                    </div>
+                {% endif %}
+                {% if component.image_3 %}
+                    <div class="as-hero__img">
+                        <img src="{{ component.image_3 }}" alt="" width="300" height="300" loading="lazy">
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</section>

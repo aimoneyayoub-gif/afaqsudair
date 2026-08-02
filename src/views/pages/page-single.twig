@@ -1,0 +1,102 @@
+{#
+| Variable     | Type                  | Description |
+|--------------|-----------------------|-------------|
+| page         | Page                  |             |
+| page.title   | string                |             |
+| page.content | string                |             |
+| page.url     | string                |             |
+| page.slug    | string                |             |
+| page.type    | string                |             |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    {% if page.slug == theme.settings.get('contact_page_slug', 'contact-us') %}
+        {# ------------------------------------------------------------------
+           Custom Contact layout.
+           Create a normal Page in Salla Admin > Pages titled "تواصل معنا"
+           with the slug set in Theme Settings > "مُعرّف صفحة تواصل معنا"
+           (defaults to contact-us) to activate this design.
+           Content typed into that page (if any) is still shown above the
+           contact cards via page.content.
+        ------------------------------------------------------------------ #}
+        <section class="as-contact-hero">
+            <p class="as-eyebrow">{{ trans('common.elements.contact_us')|default('تواصل معنا') }}</p>
+            <h1>{{ page.title }}</h1>
+            {% if page.content %}
+                <div class="content-entry">{{ page.content|raw }}</div>
+            {% endif %}
+        </section>
+
+        <div class="container as-contact-grid">
+            <div class="as-contact-card">
+                <h2 class="as-section-title" style="font-size:1.125rem;margin-bottom:16px;">
+                    {{ trans('common.elements.contact_info')|default('بيانات التواصل') }}
+                </h2>
+                {% if store.contacts.phone %}
+                    <p class="as-contact-info-row"><i class="sicon-phone" aria-hidden="true"></i> {{ store.contacts.phone }}</p>
+                {% endif %}
+                {% if store.contacts.email %}
+                    <p class="as-contact-info-row"><i class="sicon-mail" aria-hidden="true"></i> {{ store.contacts.email }}</p>
+                {% endif %}
+                {% if store.contacts.whatsapp %}
+                    <a
+                        href="https://wa.me/{{ store.contacts.whatsapp|replace({'+':'', ' ':'', '-':''}) }}"
+                        target="_blank" rel="noreferrer"
+                        class="as-contact-whatsapp-cta"
+                    >
+                        {{ trans('common.elements.chat_on_whatsapp')|default('تواصل عبر واتساب') }}
+                    </a>
+                {% endif %}
+                <div style="margin-top:20px;">
+                    <salla-social data-testid="store-contact-social"></salla-social>
+                </div>
+            </div>
+
+            <div>
+                {% set branches = theme.settings.get('branches', []) %}
+                {% if branches|length %}
+                    <div class="as-contact-card">
+                        <h2 class="as-section-title" style="font-size:1.125rem;margin-bottom:16px;">
+                            {{ trans('common.elements.branches')|default('فروعنا') }}
+                        </h2>
+                        {% for branch in branches %}
+                            <div style="padding:10px 0;{{ not loop.last ? 'border-bottom:1px solid var(--brand-line);' : '' }}">
+                                <p class="as-branches__name" style="margin-top:0;">{{ branch.name }}</p>
+                                <p class="as-branches__address">{{ branch.address }}</p>
+                                {% if branch.phone %}
+                                    <a href="tel:{{ branch.phone }}" class="as-branches__phone">
+                                        <i class="sicon-phone" aria-hidden="true"></i> {{ branch.phone }}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% elseif page.type == 'customised' %}
+      {#
+          Hook: information_page.information_page
+          Fires before the main informative page content section.
+          Use this hook to inject custom content or components above the page content area.
+      #}
+      <div class="s-blocks-wrapper s-information-page !mt-0">{% hook 'information_page.information_page' %}</div>
+    {% else %}
+      <div class="container">
+          {# add breadcumbs container in pages to make a space in case breadcrumbs is off #}
+          <nav class="breadcrumbs w-full py-5">
+              <salla-breadcrumb></salla-breadcrumb>
+          </nav>
+
+          <div class="flex justify-center">
+              <div class="content content--single-page w-full lg:w-10/12 bg-white rounded p-6 lg:p-8 mt-4 lg:mt-12">
+                  <h1 class="font-bold text-2xl mb-6">{{ page.title }}</h1>
+                  <div class="content-entry">
+                      {{ page.content|raw }}
+                  </div>
+                  <salla-comments data-testid="store-page-comments" item-id="{{page.id}}" type="page"></salla-comments>
+              </div>
+          </div>
+      </div>
+    {% endif %}
+{% endblock %}

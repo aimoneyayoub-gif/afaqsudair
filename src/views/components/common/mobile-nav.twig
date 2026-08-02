@@ -1,0 +1,38 @@
+{#
+| Variable          | Type    | Description                                                    |
+|-------------------|---------|------------------------------------------------------------------|
+| cart.items_count  | int     | current cart items count                                        |
+| store.url         | string  | store home URL                                                  |
+| store.contacts.whatsapp | ?string | falls back here when no contact_page_link setting is set  |
+
+Note: "contact_link" theme setting lets the merchant point this tab at a
+custom Contact page (see settings > "رابط تبويب تواصل معنا (الجوال)").
+If left empty it falls back to the store's WhatsApp number.
+#}
+{% set contact_href = theme.settings.get('contact_link') %}
+{% if not contact_href and store.contacts.whatsapp %}
+    {% set contact_href = 'https://wa.me/' ~ store.contacts.whatsapp|replace({'+':'', ' ':'', '-':''}) %}
+{% endif %}
+<nav data-testid="store-mobile-bottom-nav" class="as-mobile-nav" aria-label="{{ trans('common.elements.mobile_navigation')|default('التنقل السريع') }}">
+    <a href="{{ store.url }}" class="as-mobile-nav__item {{ is_page('index') ? 'is-active' : '' }}">
+        <i class="sicon-home" aria-hidden="true"></i>
+        <span>{{ trans('common.elements.home')|default('الرئيسية') }}</span>
+    </a>
+    <a href="#mobile-menu" class="as-mobile-nav__item">
+        <i class="sicon-menu" aria-hidden="true"></i>
+        <span>{{ trans('common.elements.categories')|default('الأقسام') }}</span>
+    </a>
+    <a href="{{ store.url }}/cart" class="as-mobile-nav__item as-mobile-nav__item--cart">
+        <i class="sicon-shopping-bag" aria-hidden="true"></i>
+        {% if cart.items_count %}
+            <span class="as-mobile-nav__badge">{{ cart.items_count }}</span>
+        {% endif %}
+        <span>{{ trans('common.elements.cart')|default('السلة') }}</span>
+    </a>
+    {% if contact_href %}
+        <a href="{{ contact_href }}" {{ theme.settings.get('contact_link') ? '' : 'target="_blank" rel="noreferrer"' }} class="as-mobile-nav__item">
+            <i class="sicon-headphones" aria-hidden="true"></i>
+            <span>{{ trans('common.elements.contact_us')|default('تواصل') }}</span>
+        </a>
+    {% endif %}
+</nav>

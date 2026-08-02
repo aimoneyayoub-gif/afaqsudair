@@ -1,0 +1,33 @@
+{#
+| Variable              | Type     | Description                                             |
+|------------------------|----------|-----------------------------------------------------------|
+| component.eyebrow      | ?string  |                                                            |
+| component.title        | ?string  |                                                            |
+| component.categories[] | Category[] | resolved from the merchant's selected categories        |
+| position                | int      | Sorting number start from zero                            |
+#}
+{% if component.categories|length %}
+<section data-testid="store-home-categories-grid" class="as-categories container">
+    <div class="as-section-head">
+        <div>
+            {% if component.eyebrow %}<p class="as-eyebrow">{{ component.eyebrow }}</p>{% endif %}
+            {% if component.title %}<h2 class="as-section-title">{{ component.title }}</h2>{% endif %}
+        </div>
+        <a href="{{ store.url }}/products" class="as-view-all">{{ trans('common.elements.view_all')|default('عرض الكل') }}</a>
+    </div>
+    <div class="as-categories__grid">
+        {% for cat in component.categories %}
+            <a href="{{ cat.url }}" class="as-categories__card">
+                <span class="as-categories__icon">
+                    {% if cat.image %}
+                        <img src="{{ cat.image }}" alt="" width="28" height="28" loading="lazy">
+                    {% else %}
+                        <i class="sicon-category" aria-hidden="true"></i>
+                    {% endif %}
+                </span>
+                <span class="as-categories__name">{{ cat.name }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
